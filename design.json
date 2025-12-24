@@ -1,0 +1,40 @@
+{
+  "theme": "Neo-Futuristic Dark",
+  "colors": {
+    "background": "#0a0a0a",
+    "surface": "rgba(255, 255, 255, 0.03)",
+    "border": "rgba(255, 255, 255, 0.1)",
+    "primary": {
+      "cyan": "#06b6d4",
+      "magenta": "#d946ef",
+      "obsidian": "#1a1a1a"
+    },
+    "accents": {
+      "USD": ["#3b82f6", "#ffffff", "#ef4444"],
+      "EUR": ["#3b82f6", "#fbbf24"],
+      "GBP": ["#1e3a8a", "#ffffff", "#ef4444"],
+      "JPY": ["#ffffff", "#ef4444"],
+      "BRL": ["#22c55e", "#eab308"]
+    }
+  },
+  "typography": {
+    "fontFamily": "'Outfit', sans-serif",
+    "headings": "font-extrabold tracking-tighter",
+    "body": "font-light tracking-wide"
+  },
+  "effects": {
+    "glass": {
+      "blur": "12px",
+      "opacity": 0.03,
+      "border": "1px solid rgba(255, 255, 255, 0.1)"
+    },
+    "animations": {
+      "float": {
+        "duration": 6,
+        "ease": "easeInOut"
+      },
+      "hoverScale": 1.05,
+      "tapScale": 0.95
+    }
+  }
+}

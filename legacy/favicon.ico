@@ -1,0 +1,7 @@
+# This is a placeholder for favicon.ico
+# In a real implementation, this would be a proper ICO file
+# For now, the SVG favicon will be used as fallback
+# To create a proper favicon.ico, convert the SVG using:
+# - Online converters like realfavicongenerator.net
+# - Desktop tools like GIMP or Photoshop
+# - Command line tools like ImageMagick

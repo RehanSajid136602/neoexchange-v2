@@ -1,0 +1,22 @@
+{
+  "name": "Earth's Core Explorer",
+  "short_name": "Core Explorer",
+  "description": "Explore the fascinating world of Earth's core through interactive visualizations and scientific data",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAFAFA",
+  "theme_color": "#8B0000",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "favicon.ico",
+      "sizes": "any",
+      "type": "image/x-icon"
+    }
+  ],
+  "categories": ["education", "science", "reference"],
+  "lang": "en",
+  "dir": "ltr",
+  "scope": "/",
+  "prefer_related_applications": false
+}
