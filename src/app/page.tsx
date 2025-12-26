@@ -46,9 +46,12 @@ export default function Home() {
       </div>
 
       {/* Footer */}
-      <footer className="mt-16 text-center z-10">
+      <footer className="mt-16 text-center z-10 flex flex-col gap-2">
         <p className="text-gray-600 text-[10px] uppercase tracking-widest">
           Powered by Open Exchange Rates • Designed for the Future
+        </p>
+        <p className="text-gray-400 text-[10px] uppercase tracking-[0.2em] font-medium">
+          Created by <span className="text-cyan-400 font-bold">M Rehan</span> • <a href="mailto:sajidnadeem2020@gmail.com" className="hover:text-magenta-400 transition-colors">sajidnadeem2020@gmail.com</a>
         </p>
       </footer>
     </main>

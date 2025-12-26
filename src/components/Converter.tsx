@@ -6,7 +6,7 @@ import { ArrowUpDown, RefreshCw, Search, ChevronDown } from 'lucide-react';
 import { getExchangeRates, CURRENCY_DATA, ExchangeRates } from '@/lib/api';
 import { getGeminiAnalysisAction } from '@/lib/actions';
 import GlassCard from './GlassCard';
-import { cn } from '@/lib/utils';
+import { cn, formatCurrencyDisplay } from '@/lib/utils';
 import { useReducedMotion } from 'framer-motion';
 
 interface ConverterProps {
@@ -131,7 +131,7 @@ function RollingNumber({ value }: { value: number }) {
         return controls.stop;
     }, [value, shouldReduceMotion]);
 
-    return <span>{displayValue.toFixed(displayValue < 1 ? 4 : 2)}</span>;
+    return <span>{formatCurrencyDisplay(displayValue)}</span>;
 }
 
 export default function Converter({ onCurrencyChange }: ConverterProps) {
@@ -228,7 +228,7 @@ export default function Converter({ onCurrencyChange }: ConverterProps) {
                         <div className="flex justify-between items-center px-1">
                             <label className="text-[10px] font-black text-gray-500 uppercase tracking-[0.3em]">Origin Source</label>
                         </div>
-                        <div className="flex items-center gap-4 bg-[#121212] p-5 rounded-2xl border border-white/10 group-focus-within:border-cyan-500/50 group-focus-within:bg-[#1a1a1a] transition-all duration-300">
+                        <div className="flex items-center gap-4 bg-[#121212] p-3 sm:p-5 rounded-2xl border border-white/10 group-focus-within:border-cyan-500/50 group-focus-within:bg-[#1a1a1a] transition-all duration-300">
                             <SearchableSelect 
                                 value={fromCurrency} 
                                 onChange={setFromCurrency} 
@@ -242,7 +242,8 @@ export default function Converter({ onCurrencyChange }: ConverterProps) {
                                     type="number"
                                     value={amount === 0 ? '' : amount}
                                     onChange={handleAmountChange}
-                                    className="bg-transparent text-4xl font-black w-full outline-none text-right text-white placeholder:text-gray-800"
+                                    className="bg-transparent font-black w-full outline-none text-right text-white placeholder:text-gray-800 overflow-hidden text-ellipsis [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                                    style={{ fontSize: 'clamp(1.25rem, 6vw, 2.25rem)' }}
                                     placeholder="0.00"
                                 />
                             </div>
@@ -266,7 +267,7 @@ export default function Converter({ onCurrencyChange }: ConverterProps) {
                         <div className="flex justify-between items-center px-1">
                             <label className="text-[10px] font-black text-gray-500 uppercase tracking-[0.3em]">Target Output</label>
                         </div>
-                        <div className="flex items-center gap-4 bg-[#121212] p-5 rounded-2xl border border-white/10 group-focus-within:border-magenta-500/50 group-focus-within:bg-[#1a1a1a] transition-all duration-300">
+                        <div className="flex items-center gap-4 bg-[#121212] p-3 sm:p-5 rounded-2xl border border-white/10 group-focus-within:border-magenta-500/50 group-focus-within:bg-[#1a1a1a] transition-all duration-300">
                             <SearchableSelect 
                                 value={toCurrency} 
                                 onChange={setToCurrency} 
@@ -274,9 +275,13 @@ export default function Converter({ onCurrencyChange }: ConverterProps) {
                                 color="magenta"
                                 label="Target"
                             />
-                            <div className="flex flex-col flex-1 text-right">
+                            <div className="flex flex-col flex-1 text-right overflow-hidden">
                                 <p className="text-[9px] font-bold text-gray-600 uppercase tracking-widest mb-1">Estimated Output</p>
-                                <div className="text-4xl font-black w-full text-right overflow-hidden text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-500">
+                                <div 
+                                    className="font-black w-full text-right overflow-hidden text-ellipsis whitespace-nowrap text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-500"
+                                    style={{ fontSize: 'clamp(1.25rem, 6vw, 2.25rem)' }}
+                                    title={convertedAmount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 6 })}
+                                >
                                     <RollingNumber value={convertedAmount} />
                                 </div>
                             </div>
@@ -317,7 +322,7 @@ export default function Converter({ onCurrencyChange }: ConverterProps) {
                 <motion.div
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="p-5 rounded-2xl bg-gradient-to-br from-cyan-500/5 to-magenta-500/5 border border-white/5 flex items-center justify-between"
+                    className="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-cyan-500/5 to-magenta-500/5 border border-white/5 flex items-center justify-between"
                 >
                     <div className="flex flex-col gap-1">
                         <p className="text-[10px] text-gray-500 uppercase tracking-widest">Exchange Protocol</p>
